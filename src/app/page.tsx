@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { supabase } from '@/lib/supabase';
+import ForgotPasswordButton from './forgot-password-button';
 
 type TabKey =
   | 'home'
@@ -530,6 +531,7 @@ export default function AmbCloudPage() {
                 placeholder="••••••••"
                 className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600"
               />
+              <ForgotPasswordButton email={emailInput} />
             </div>
 
             {authError && (
