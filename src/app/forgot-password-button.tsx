@@ -2,10 +2,18 @@
 
 import Link from 'next/link';
 
-export default function ForgotPasswordButton() {
+type ForgotPasswordButtonProps = {
+  email?: string;
+};
+
+export default function ForgotPasswordButton({ email = '' }: ForgotPasswordButtonProps) {
+  const href = email
+    ? `/update-password?email=${encodeURIComponent(email)}`
+    : '/update-password';
+
   return (
     <Link
-      href="/update-password"
+      href={href}
       className="text-xs text-blue-400 hover:text-blue-300 underline underline-offset-4"
     >
       نسيت كلمة المرور؟
